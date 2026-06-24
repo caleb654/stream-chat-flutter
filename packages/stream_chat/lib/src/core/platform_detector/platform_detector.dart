@@ -1,5 +1,9 @@
 import 'package:stream_chat/src/core/platform_detector/platform_detector_stub.dart'
-    if (dart.library.html) 'platform_detector_web.dart'
+    // Gate the web implementation on `dart.library.js_interop` (true on BOTH
+    // dart2js and dart2wasm) instead of `dart.library.html` (false under
+    // dart2wasm). Without this, WASM builds load the stub whose `currentPlatform`
+    // throws UnimplementedError, crashing SystemEnvironmentManager at startup.
+    if (dart.library.js_interop) 'platform_detector_web.dart'
     if (dart.library.io) 'platform_detector_io.dart';
 
 /// Possible platforms
